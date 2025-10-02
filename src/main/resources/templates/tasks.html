@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Your Tasks</title>
+</head>
+<body>
+<h1>Tasks</h1>
+
+<form th:action="@{/tasks}" method="post">
+    <input type="text" th:field="*{title}" placeholder="New Task"/>
+    <button type="submit">Add</button>
+</form>
+
+<ul>
+    <li th:each="task : ${tasks}">
+        <span th:text="${task.title}"></span>
+        <span th:text="${task.completed ? '✅' : '❌'}"></span>
+
+        <form th:action="@{|/tasks/${task.id}/toggle|}" method="post" style="display:inline">
+            <button type="submit">Toggle</button>
+        </form>
+
+        <form th:action="@{|/tasks/${task.id}/delete|}" method="post" style="display:inline">
+            <button type="submit">Delete</button>
+        </form>
+    </li>
+</ul>
+
+<a href="/">Back Home</a>
+</body>
+</html>
